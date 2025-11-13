@@ -7,7 +7,7 @@ import (
 
 func (*DefaultTranslator) Welcome(isPro bool, ad string) (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
-	
+
 	builder.Textln("Hello!")
 	builder.EOL()
 	builder.Textln("You can contact us using this bot")
@@ -22,6 +22,44 @@ func (*DefaultTranslator) Welcome(isPro bool, ad string) (text string, entities 
 			builder.Italic(ad)
 		}
 	}
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) Captcha(description *formatter.Builder) (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Italicln("Are you a human?")
+	builder.EOL()
+	builder.AppendBuilder(description)
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) CaptchaNotCompleted() (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Textln("You have not completed the CAPTCHA (or the verification failed)")
+	builder.Textln("Unable to continue the conversation with us")
+	builder.Text("If you have any questions, please contact the administrator")
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) CaptchaFailed() (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Textln("Verification expired or failed")
+	builder.Italic("If you have any questions, please contact the administrator")
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) CaptchaCompleted() (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Textln("Verification passed")
+	builder.Italic("Please resend the last message")
 
 	return builder.Build()
 }
@@ -57,6 +95,28 @@ func (*DefaultTranslator) Sender(user *botapi.User) (text string, entities []bot
 	if user.UserName != "" {
 		builder.Textfln("Username @%s", user.UserName)
 	}
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) CaptchaNotify() (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Italicln("This user is undergoing human verification.")
+	builder.Italicln("The system will send a notification upon successful verification.")
+	builder.EOL()
+	builder.Italicln("If there is no notification for a long time, the verification has failed.")
+	builder.Italicln("You can use /terminate to terminate current chat.")
+	builder.EOL()
+	builder.Italic("Replying to this chat will automatically mark the user as verified.")
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	builder.Italic("User passed the verification.")
 
 	return builder.Build()
 }

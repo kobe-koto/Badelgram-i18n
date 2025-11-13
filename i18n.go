@@ -3,8 +3,10 @@ package i18n
 import (
 	"strings"
 	"sync"
+	"time"
 
 	botapi "github.com/OvyFlash/telegram-bot-api"
+	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
 )
 
 type (
@@ -55,14 +57,23 @@ type (
 		Error_FailedToEdit() (text string, entities []botapi.MessageEntity)
 
 		Welcome(isPro bool, ad string) (text string, entities []botapi.MessageEntity)
+		Captcha(description *formatter.Builder) (text string, entities []botapi.MessageEntity)
+		CaptchaNotCompleted() (text string, entities []botapi.MessageEntity)
+		CaptchaFailed() (text string, entities []botapi.MessageEntity)
+		CaptchaCompleted() (text string, entities []botapi.MessageEntity)
 		Banned() (text string, entities []botapi.MessageEntity)
 		Terminated() (text string, entities []botapi.MessageEntity)
 
 		Sender(user *botapi.User) (text string, entities []botapi.MessageEntity)
+		CaptchaNotify() (text string, entities []botapi.MessageEntity)
+		CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity)
 		Success() (text string, entities []botapi.MessageEntity)
 		Blocked(user_id int64) (text string, entities []botapi.MessageEntity)
 		BanUser(user_id int64) (text string, entities []botapi.MessageEntity)
 		UnbanUser(user_id int64) (text string, entities []botapi.MessageEntity)
+
+		/* For captcha */
+		CaptchaMath(duration time.Duration, problem string) *formatter.Builder
 	}
 )
 
