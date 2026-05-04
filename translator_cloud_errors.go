@@ -5,30 +5,6 @@ import (
 	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
 )
 
-func (*DefaultTranslator) BotFather_Error_InvalidToken() (text string, entities []botapi.MessageEntity) {
-	builder := formatter.NewBuilder()
-
-	builder.Text("Invalid Bot Token")
-
-	return builder.Build()
-}
-
-func (*DefaultTranslator) BotFather_Error_BotExists() (text string, entities []botapi.MessageEntity) {
-	builder := formatter.NewBuilder()
-
-	builder.Text("Bot exists")
-
-	return builder.Build()
-}
-
-func (*DefaultTranslator) BotFather_Error_BotNotExists() (text string, entities []botapi.MessageEntity) {
-	builder := formatter.NewBuilder()
-
-	builder.Text("Bot not exists")
-
-	return builder.Build()
-}
-
 func (*DefaultTranslator) Error_PermissionDenied() (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 

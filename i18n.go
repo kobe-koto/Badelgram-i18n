@@ -16,24 +16,16 @@ type (
 		embeddedCheck()
 
 		/* For cloud-hosted Topicgram */
-		BotFather_CommandDescription_AddBot() string
-		BotFather_CommandDescription_DelBot() string
 		BotFather_CommandDescription_MyBots() string
 		CommandDescription_SetGroup() string
 
-		BotFather_CommandUsage_AddBot() (text string, entities []botapi.MessageEntity)
-		BotFather_CommandUsage_DelBot() (text string, entities []botapi.MessageEntity)
 		BotFather_CommandUsage_Notice() (text string, entities []botapi.MessageEntity)
 		BotFather_CommandUsage_NoticeAll() (text string, entities []botapi.MessageEntity)
 
-		BotFather_Welcome() (text string, entities []botapi.MessageEntity)
+		BotFather_Welcome(self *botapi.User) (text string, entities []botapi.MessageEntity, markup botapi.InlineKeyboardMarkup)
 		BotFather_BotAdded() (text string, entities []botapi.MessageEntity)
-		BotFather_BotRemoved() (text string, entities []botapi.MessageEntity)
 		BotFather_OwnBots(usernames []string, ids []int64) (text string, entities []botapi.MessageEntity)
 
-		BotFather_Error_InvalidToken() (text string, entities []botapi.MessageEntity)
-		BotFather_Error_BotExists() (text string, entities []botapi.MessageEntity)
-		BotFather_Error_BotNotExists() (text string, entities []botapi.MessageEntity)
 		Error_PermissionDenied() (text string, entities []botapi.MessageEntity)
 		Error_AdminRequired() (text string, entities []botapi.MessageEntity)
 		Error_NoForwardGroup() (text string, entities []botapi.MessageEntity)
