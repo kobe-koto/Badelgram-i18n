@@ -1,6 +1,8 @@
 package i18n
 
 import (
+	"strings"
+
 	botapi "github.com/OvyFlash/telegram-bot-api"
 	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
 )
@@ -81,7 +83,7 @@ func (*DefaultTranslator) Terminated() (text string, entities []botapi.MessageEn
 	return builder.Build()
 }
 
-func (*DefaultTranslator) Sender(user *botapi.User) (text string, entities []botapi.MessageEntity) {
+func (*DefaultTranslator) Sender(user *botapi.User, chat *botapi.ChatFullInfo) (text string, entities []botapi.MessageEntity, markup any) {
 	name := user.FirstName
 	if user.LastName != "" {
 		name += " " + user.LastName
@@ -89,14 +91,45 @@ func (*DefaultTranslator) Sender(user *botapi.User) (text string, entities []bot
 
 	builder := formatter.NewBuilder()
 
-	builder.Textln("Sender")
+	builder.Textln("Profile")
 	builder.Text("UserID ").Codeln(user.ID)
 	builder.Text("Name ").Codeln(name)
-	if user.UserName != "" {
-		builder.Textfln("Username @%s", user.UserName)
+	if chat.EmojiStatusCustomEmojiID != "" {
+		builder.Text("Status ").CustomEmojiln(chat.EmojiStatusCustomEmojiID, "￼")
+	}
+	if len(chat.ActiveUsernames) > 0 {
+		usernames := make([]string, 0, len(chat.ActiveUsernames))
+		for _, username := range chat.ActiveUsernames {
+			usernames = append(usernames, "@"+username)
+		}
+
+		builder.Textln("Username ", strings.Join(usernames, " "))
+	}
+	if chat.Bio != "" {
+		builder.Textln("Bio").Preln(chat.Bio)
+	}
+	if chat.BusinessOpeningHours != nil {
+		builder.Text("Timezone ").Codeln(chat.BusinessOpeningHours.TimeZoneName)
+	}
+	if chat.PersonalChat != nil {
+		builder.Text("Channel ").Linkfln(formatter.ChatURL(chat.PersonalChat), "%s (@%s)", chat.PersonalChat.Title, chat.PersonalChat.UserName)
+	}
+	if user.IsPremium {
+		builder.Text("Premium ").Codeln("Yes")
+	}
+	if chat.HasRestrictedVoiceAndVideoMessages {
+		builder.Text("Voice/Video Messages ").Codeln("Disallowed")
 	}
 
-	return builder.Build()
+	text, entities = builder.Build()
+	if !chat.HasPrivateForwards {
+		markup = botapi.NewInlineKeyboardMarkup(
+			botapi.NewInlineKeyboardRow(
+				botapi.NewInlineKeyboardButtonURL("Full Profile", formatter.UserURL(user)),
+			),
+		)
+	}
+	return
 }
 
 func (*DefaultTranslator) CaptchaNotify() (text string, entities []botapi.MessageEntity) {

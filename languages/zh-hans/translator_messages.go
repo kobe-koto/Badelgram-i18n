@@ -1,6 +1,8 @@
 package translator
 
 import (
+	"strings"
+
 	botapi "github.com/OvyFlash/telegram-bot-api"
 	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
 )
@@ -80,7 +82,7 @@ func (*Translator) Terminated() (text string, entities []botapi.MessageEntity) {
 	return builder.Build()
 }
 
-func (*Translator) Sender(user *botapi.User) (text string, entities []botapi.MessageEntity) {
+func (*Translator) Sender(user *botapi.User, chat *botapi.ChatFullInfo) (text string, entities []botapi.MessageEntity, markup any) {
 	name := user.FirstName
 	if user.LastName != "" {
 		name += " " + user.LastName
@@ -88,14 +90,45 @@ func (*Translator) Sender(user *botapi.User) (text string, entities []botapi.Mes
 
 	builder := formatter.NewBuilder()
 
-	builder.Textln("发送者")
+	builder.Textln("个人资料")
 	builder.Text("用户ID ").Codeln(user.ID)
 	builder.Text("昵称 ").Codeln(name)
-	if user.UserName != "" {
-		builder.Textfln("用户名 @%s", user.UserName)
+	if chat.EmojiStatusCustomEmojiID != "" {
+		builder.Text("状态 ").CustomEmojiln(chat.EmojiStatusCustomEmojiID, "￼")
+	}
+	if len(chat.ActiveUsernames) > 0 {
+		usernames := make([]string, 0, len(chat.ActiveUsernames))
+		for _, username := range chat.ActiveUsernames {
+			usernames = append(usernames, "@"+username)
+		}
+
+		builder.Textln("用户名 ", strings.Join(usernames, " "))
+	}
+	if chat.Bio != "" {
+		builder.Textln("简介").Preln(chat.Bio)
+	}
+	if chat.BusinessOpeningHours != nil {
+		builder.Text("时区 ").Codeln(chat.BusinessOpeningHours.TimeZoneName)
+	}
+	if chat.PersonalChat != nil {
+		builder.Text("频道 ").Linkfln(formatter.ChatURL(chat.PersonalChat), "%s (@%s)", chat.PersonalChat.Title, chat.PersonalChat.UserName)
+	}
+	if user.IsPremium {
+		builder.Text("大会员 ").Codeln("是")
+	}
+	if chat.HasRestrictedVoiceAndVideoMessages {
+		builder.Text("语音/视频类消息 ").Codeln("不允许")
 	}
 
-	return builder.Build()
+	text, entities = builder.Build()
+	if !chat.HasPrivateForwards {
+		markup = botapi.NewInlineKeyboardMarkup(
+			botapi.NewInlineKeyboardRow(
+				botapi.NewInlineKeyboardButtonURL("个人资料", formatter.UserURL(user)),
+			),
+		)
+	}
+	return
 }
 
 func (*Translator) Success() (text string, entities []botapi.MessageEntity) {

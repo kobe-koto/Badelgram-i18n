@@ -56,7 +56,7 @@ type (
 		Banned() (text string, entities []botapi.MessageEntity)
 		Terminated() (text string, entities []botapi.MessageEntity)
 
-		Sender(user *botapi.User) (text string, entities []botapi.MessageEntity)
+		Sender(user *botapi.User, chat *botapi.ChatFullInfo) (text string, entities []botapi.MessageEntity, markup any)
 		CaptchaNotify() (text string, entities []botapi.MessageEntity)
 		CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity)
 		Success() (text string, entities []botapi.MessageEntity)
