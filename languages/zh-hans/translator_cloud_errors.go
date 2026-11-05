@@ -33,4 +33,3 @@ func (*Translator) Error_NoForwardGroup() (text string, entities []botapi.Messag
 
 	return builder.Build()
 }
-
