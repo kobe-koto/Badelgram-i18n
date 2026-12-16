@@ -8,8 +8,7 @@ import (
 func (*DefaultTranslator) BotFather_Welcome(self *botapi.User) (text string, entities []botapi.MessageEntity, markup botapi.InlineKeyboardMarkup) {
 	builder := formatter.NewBuilder()
 
-	builder.Textln("Welcome to use Topicgram!")
-	builder.Textln("Our notification channel @TopicgramMessager")
+	builder.Textln("Welcome to use Badelgram!")
 	builder.EOL()
 	builder.Text("Now, you can click button to add a new bot")
 

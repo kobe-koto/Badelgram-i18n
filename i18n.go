@@ -15,7 +15,7 @@ type (
 	Translator interface {
 		embeddedCheck()
 
-		/* For cloud-hosted Topicgram */
+		/* For cloud-hosted Badelgram */
 		BotFather_CommandDescription_MyBots() string
 		CommandDescription_SetGroup() string
 
@@ -30,7 +30,7 @@ type (
 		Error_AdminRequired() (text string, entities []botapi.MessageEntity)
 		Error_NoForwardGroup() (text string, entities []botapi.MessageEntity)
 
-		/* For all Topicgram */
+		/* For all Badelgram */
 		CommandDescription_Ban() string
 		CommandDescription_Unban() string
 		CommandDescription_Terminate() string

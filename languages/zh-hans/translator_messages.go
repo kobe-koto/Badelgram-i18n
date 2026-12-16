@@ -14,9 +14,6 @@ func (*Translator) Welcome(isPro bool, ad string) (text string, entities []botap
 	builder.Textln("你可以使用此 Bot 与我们联系")
 
 	if !isPro {
-		builder.EOL()
-		builder.Italicln("此 Bot 由 @TopicgramMessager 创建")
-
 		if ad != "" {
 			builder.Textln("────────────")
 			builder.Italicln("广告:")
