@@ -7,21 +7,12 @@ import (
 	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
 )
 
-func (*DefaultTranslator) Welcome(isPro bool, ad string) (text string, entities []botapi.MessageEntity) {
+func (*DefaultTranslator) Welcome() (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 
 	builder.Textln("Hello!")
 	builder.EOL()
 	builder.Textln("You can contact us using this bot")
-
-	if !isPro {
-
-		if ad != "" {
-			builder.Textln("────────────")
-			builder.Italicln("Advertise:")
-			builder.Italic(ad)
-		}
-	}
 
 	return builder.Build()
 }

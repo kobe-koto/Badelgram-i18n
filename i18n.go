@@ -15,22 +15,6 @@ type (
 	Translator interface {
 		embeddedCheck()
 
-		/* For cloud-hosted Badelgram */
-		BotFather_CommandDescription_MyBots() string
-		CommandDescription_SetGroup() string
-
-		BotFather_CommandUsage_Notice() (text string, entities []botapi.MessageEntity)
-		BotFather_CommandUsage_NoticeAll() (text string, entities []botapi.MessageEntity)
-
-		BotFather_Welcome(self *botapi.User) (text string, entities []botapi.MessageEntity, markup botapi.InlineKeyboardMarkup)
-		BotFather_BotAdded() (text string, entities []botapi.MessageEntity)
-		BotFather_OwnBots(usernames []string, ids []int64) (text string, entities []botapi.MessageEntity)
-
-		Error_PermissionDenied() (text string, entities []botapi.MessageEntity)
-		Error_AdminRequired() (text string, entities []botapi.MessageEntity)
-		Error_NoForwardGroup() (text string, entities []botapi.MessageEntity)
-
-		/* For all Badelgram */
 		CommandDescription_Ban() string
 		CommandDescription_Unban() string
 		CommandDescription_Terminate() string
@@ -48,7 +32,7 @@ type (
 		Error_FailedToCreateTopic(forUser bool) (text string, entities []botapi.MessageEntity)
 		Error_FailedToEdit() (text string, entities []botapi.MessageEntity)
 
-		Welcome(isPro bool, ad string) (text string, entities []botapi.MessageEntity)
+		Welcome() (text string, entities []botapi.MessageEntity)
 		Captcha(description *formatter.Builder) (text string, entities []botapi.MessageEntity)
 		CaptchaNotCompleted() (text string, entities []botapi.MessageEntity)
 		CaptchaFailed() (text string, entities []botapi.MessageEntity)
