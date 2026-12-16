@@ -1,8 +1,8 @@
 package translator
 
 import (
-	"Topicgram/i18n"
-	translator "Topicgram/i18n/languages/zh-hans"
+	"Badelgram/i18n"
+	translator "Badelgram/i18n/languages/zh-hans"
 )
 
 func init() {

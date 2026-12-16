@@ -1,6 +1,6 @@
 package translator
 
-import "Topicgram/i18n"
+import "Badelgram/i18n"
 
 var _ i18n.Translator = &Translator{}
 
