@@ -171,6 +171,52 @@ func (*Translator) VerificationMethod(method model.VerificationMethod) string {
 	return "未知方式"
 }
 
+func (translator *Translator) ReviewCard(card model.ReviewCard) (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	switch card.Status {
+	case model.ReviewStatusPending:
+		builder.Text("待审核")
+	case model.ReviewStatusSaveFailed:
+		builder.Text("保存失败，请用 ").Codef("/approve %d", card.UserId)
+	case model.ReviewStatusPassed:
+		builder.Textf("已通过（%s）", translator.VerificationMethod(card.Method))
+	case model.ReviewStatusRechallenged:
+		builder.Text("已重新出题")
+	case model.ReviewStatusExpired:
+		builder.Text("已超时，仍可审批")
+	case model.ReviewStatusFailed:
+		builder.Text("验证未通过，仍可审批")
+	case model.ReviewStatusBanned:
+		builder.Text("已封禁")
+	}
+
+	reason := "首次验证"
+	if card.RiskTerm != "" {
+		reason = "命中高风险词「" + card.RiskTerm + "」"
+		reason += wordReason(card.RiskReason)
+	}
+	name := card.Name
+	if name == "" {
+		name = "未知"
+	}
+	username := "未设置或不可用"
+	if card.Username != "" {
+		username = "@" + card.Username
+	}
+	builder.Textf(" · %s\n昵称：%s\n用户名：%s\n用户 ID %d", reason, name, username, card.UserId)
+
+	return builder.Build()
+}
+
+func (*Translator) ReviewApproveButton() string {
+	return "✓ 通过"
+}
+
+func (*Translator) ReviewProfileButton() string {
+	return "查看用户"
+}
+
 func (*Translator) Blocked(user_id int64) (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 

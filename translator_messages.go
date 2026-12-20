@@ -164,6 +164,52 @@ func (*DefaultTranslator) VerificationMethod(method model.VerificationMethod) st
 	return "unknown method"
 }
 
+func (translator *DefaultTranslator) ReviewCard(card model.ReviewCard) (text string, entities []botapi.MessageEntity) {
+	builder := formatter.NewBuilder()
+
+	switch card.Status {
+	case model.ReviewStatusPending:
+		builder.Text("Pending review")
+	case model.ReviewStatusSaveFailed:
+		builder.Text("Failed to save, please use ").Codef("/approve %d", card.UserId)
+	case model.ReviewStatusPassed:
+		builder.Textf("Passed (%s)", translator.VerificationMethod(card.Method))
+	case model.ReviewStatusRechallenged:
+		builder.Text("New challenge issued")
+	case model.ReviewStatusExpired:
+		builder.Text("Expired, can still be approved")
+	case model.ReviewStatusFailed:
+		builder.Text("Verification failed, can still be approved")
+	case model.ReviewStatusBanned:
+		builder.Text("Banned")
+	}
+
+	reason := "First verification"
+	if card.RiskTerm != "" {
+		reason = "Matched risk word \"" + card.RiskTerm + "\""
+		reason += defaultWordReason(card.RiskReason)
+	}
+	name := card.Name
+	if name == "" {
+		name = "Unknown"
+	}
+	username := "Not set or unavailable"
+	if card.Username != "" {
+		username = "@" + card.Username
+	}
+	builder.Textf(" · %s\nName: %s\nUsername: %s\nUser ID %d", reason, name, username, card.UserId)
+
+	return builder.Build()
+}
+
+func (*DefaultTranslator) ReviewApproveButton() string {
+	return "✓ Approve"
+}
+
+func (*DefaultTranslator) ReviewProfileButton() string {
+	return "Profile"
+}
+
 func (*DefaultTranslator) Success() (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 
