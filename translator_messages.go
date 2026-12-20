@@ -1,6 +1,7 @@
 package i18n
 
 import (
+	"Badelgram/model"
 	"strings"
 
 	botapi "github.com/OvyFlash/telegram-bot-api"
@@ -135,12 +136,32 @@ func (*DefaultTranslator) CaptchaNotify() (text string, entities []botapi.Messag
 	return builder.Build()
 }
 
-func (*DefaultTranslator) CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity) {
+func (translator *DefaultTranslator) CaptchaCompletedNotify(method model.VerificationMethod) (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 
-	builder.Italic("User passed the verification.")
+	builder.Italicf("User passed the verification via %s.", translator.VerificationMethod(method))
 
 	return builder.Build()
+}
+
+func (*DefaultTranslator) VerificationMethod(method model.VerificationMethod) string {
+	switch method {
+	case model.VerificationMethodMath:
+		return "math captcha"
+	case model.VerificationMethodSudoku:
+		return "Mini App sudoku"
+	case model.VerificationMethodTurnstile:
+		return "Mini App Cloudflare Turnstile"
+	case model.VerificationMethodBiometrics:
+		return "Mini App biometrics"
+	case model.VerificationMethodReviewButton:
+		return "admin approval (review card)"
+	case model.VerificationMethodReviewCommand:
+		return "admin approval (/approve)"
+	case model.VerificationMethodAdminReply:
+		return "admin reply"
+	}
+	return "unknown method"
 }
 
 func (*DefaultTranslator) Success() (text string, entities []botapi.MessageEntity) {

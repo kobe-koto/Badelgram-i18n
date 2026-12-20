@@ -1,6 +1,7 @@
 package translator
 
 import (
+	"Badelgram/model"
 	"strings"
 
 	botapi "github.com/OvyFlash/telegram-bot-api"
@@ -142,12 +143,32 @@ func (*Translator) CaptchaNotify() (text string, entities []botapi.MessageEntity
 	return builder.Build()
 }
 
-func (*Translator) CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity) {
+func (translator *Translator) CaptchaCompletedNotify(method model.VerificationMethod) (text string, entities []botapi.MessageEntity) {
 	builder := formatter.NewBuilder()
 
-	builder.Italic("此用户已通过验证")
+	builder.Italicf("此用户已通过验证（%s）", translator.VerificationMethod(method))
 
 	return builder.Build()
+}
+
+func (*Translator) VerificationMethod(method model.VerificationMethod) string {
+	switch method {
+	case model.VerificationMethodMath:
+		return "私聊数学题"
+	case model.VerificationMethodSudoku:
+		return "Mini App 数独"
+	case model.VerificationMethodTurnstile:
+		return "Mini App Cloudflare Turnstile"
+	case model.VerificationMethodBiometrics:
+		return "Mini App 生物识别"
+	case model.VerificationMethodReviewButton:
+		return "管理员审核卡片放行"
+	case model.VerificationMethodReviewCommand:
+		return "管理员 /approve 放行"
+	case model.VerificationMethodAdminReply:
+		return "管理员回复放行"
+	}
+	return "未知方式"
 }
 
 func (*Translator) Blocked(user_id int64) (text string, entities []botapi.MessageEntity) {

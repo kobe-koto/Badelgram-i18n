@@ -1,6 +1,7 @@
 package i18n
 
 import (
+	"Badelgram/model"
 	"strings"
 	"sync"
 	"time"
@@ -42,7 +43,8 @@ type (
 
 		Sender(user *botapi.User, chat *botapi.ChatFullInfo) (text string, entities []botapi.MessageEntity, markup any)
 		CaptchaNotify() (text string, entities []botapi.MessageEntity)
-		CaptchaCompletedNotify() (text string, entities []botapi.MessageEntity)
+		CaptchaCompletedNotify(method model.VerificationMethod) (text string, entities []botapi.MessageEntity)
+		VerificationMethod(method model.VerificationMethod) string
 		Success() (text string, entities []botapi.MessageEntity)
 		Blocked(user_id int64) (text string, entities []botapi.MessageEntity)
 		BanUser(user_id int64) (text string, entities []botapi.MessageEntity)
