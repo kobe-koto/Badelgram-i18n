@@ -1,6 +1,7 @@
 package i18n
 
 import (
+	"Badelgram/model"
 	"time"
 
 	formatter "gitlab.com/CoiaPrant/telegram-bot-formatter"
@@ -47,9 +48,12 @@ func (*DefaultTranslator) CaptchaRetry(failed bool) *formatter.Builder {
 	return builder
 }
 
-func (*DefaultTranslator) RiskBanned(contentRisk bool) string {
-	if contentRisk {
+func (*DefaultTranslator) BanNotice(reason model.BanReason) string {
+	switch reason {
+	case model.BanReasonContent:
 		return "You have been banned because your chat content triggered risk control rules."
+	case model.BanReasonAdmin:
+		return "You have been banned by the administrator."
 	}
 	return "You have been banned because your chat content or account characteristics triggered risk control rules."
 }

@@ -90,7 +90,7 @@ type (
 		CaptchaMiniApp(seconds int) *formatter.Builder
 		CaptchaMiniAppButton() string
 		CaptchaRetry(failed bool) *formatter.Builder
-		RiskBanned(contentRisk bool) string
+		BanNotice(reason model.BanReason) string
 		Unbanned() string
 	}
 )
